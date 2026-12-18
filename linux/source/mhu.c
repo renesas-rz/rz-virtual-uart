@@ -222,7 +222,7 @@ static int firmware_load(const char *name, char *mem, uint32_t offset, uint32_t 
 
 	flip = filp_open(pname, O_RDONLY, 0);
 
-	if(NULL == flip) {
+	if(IS_ERR(flip)) {
 		dev_err(dev, "firmware <%s> open fail\n", name);
 		goto exit0;
 	}
@@ -475,9 +475,9 @@ void mhu_free_port(struct mhu_port *mp)
 {
 	struct mhu_info *mi = &mhui;
 
-	mi->port_used[mp->port] = 0;
-
 	mhu_free_irq(mp);
+
+	mi->port_used[mp->port] = 0;
 }
 EXPORT_SYMBOL_GPL(mhu_free_port);
 
